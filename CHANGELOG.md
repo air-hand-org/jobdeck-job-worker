@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.12](https://github.com/air-hand-org/jobdeck-job-worker/compare/v1.2.11...v1.2.12) (2026-12-07)
+
+
+### Bug Fixes
+
+* **deps:** update opentelemetry-go monorepo to v1.48.0 ([#89](https://github.com/air-hand-org/jobdeck-job-worker/issues/89)) ([e5a6e0c](https://github.com/air-hand-org/jobdeck-job-worker/commit/e5a6e0c3d4c670814dc6f9b1cb1a3b347d8d9012))
+
 ## [1.2.11](https://github.com/air-hand-org/jobdeck-job-worker/compare/v1.2.10...v1.2.11) (2026-11-17)
 
 
