@@ -1,5 +1,5 @@
-buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20260825204119-511051f7f437.2 h1:NbnlmV26O7oZ1iM5tsCI+GEx+3ZSdrhvnKQ/eWSrLiY=
-buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20260825204119-511051f7f437.2/go.mod h1:TCt1lluMFnctISJXvkIQ4x3ABrPuUKCWKyjKdkJNBpw=
+buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20261204210525-474a40234d2e.2 h1:9T4vYNf3ELQigBJinwuONI93AksdDBEA2PxnsjbDCOU=
+buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20261204210525-474a40234d2e.2/go.mod h1:TCt1lluMFnctISJXvkIQ4x3ABrPuUKCWKyjKdkJNBpw=
 cloud.google.com/go v0.26.0/go.mod h1:aQUYkXzVsufM+DwF1aE+0xfcU+56JwCaLick0ClmMTw=
 cloud.google.com/go v0.123.0 h1:2NAUJwPR47q+E35uaJeYoNhuNEM9kM8SjgRgdeOJUSE=
 cloud.google.com/go v0.123.0/go.mod h1:xBoMV08QcqUGuPW65Qfm1o9Y4zKZBpGS+7bImXLTAZU=
@@ -16,8 +16,8 @@ cloud.google.com/go/pubsub/v2 v2.9.0/go.mod h1:OaymNdZYwo89Xow5XC3unXn9VknMq/+Ab
 github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
 github.com/air-hand-org/api-contracts/packages/jobdeck/auth v1.6.2 h1:rxtnVc4CFF9dtDwQQAiiX2+Uz8w473NzCCNEasaD5Ek=
 github.com/air-hand-org/api-contracts/packages/jobdeck/auth v1.6.2/go.mod h1:JvXfe94TyksnpVVRxVjrH1ISLftyQO0llQn4pSEFTVA=
-github.com/air-hand-org/api-contracts/packages/jobdeck/job v1.3.2 h1:lqoXHI6OC+xilkLBwv+WI6V5DR4EoDUxPnp1tfhmKnM=
-github.com/air-hand-org/api-contracts/packages/jobdeck/job v1.3.2/go.mod h1:QYYQpFJ0HOvqDR+dm5vJcbYDTSnqsTQ1v+L6KcCFHAw=
+github.com/air-hand-org/api-contracts/packages/jobdeck/job v1.3.3 h1:JOpJo5kB5o1TqHMP57mEa6MO1U8h7cJla3sbByVrXpk=
+github.com/air-hand-org/api-contracts/packages/jobdeck/job v1.3.3/go.mod h1:NTuoREZDYpsq/rfh81PS6vqbDjs3+jA1W9zTJLxb8oo=
 github.com/cenkalti/backoff/v7 v7.0.3 h1:oJlXCmDgfNcGYViwioz1cZ1kHebejP4OLfJ/gqMQVWA=
 github.com/cenkalti/backoff/v7 v7.0.3/go.mod h1:qcKBGwsu4hpxHtQ8tWYsQ+ifzx2+sS+Xx/3jfe30lI8=
 github.com/census-instrumentation/opencensus-proto v0.2.1/go.mod h1:f6KPmirojxKA12rnyqOA5BBL4O983OfeGPqjHWSTneU=

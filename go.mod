@@ -8,7 +8,7 @@ replace google.golang.org/genproto v0.0.0-20230410155749-daa745c078e1 => google.
 require (
 	cloud.google.com/go/pubsub/v2 v2.9.0
 	github.com/air-hand-org/api-contracts/packages/jobdeck/auth v1.6.2
-	github.com/air-hand-org/api-contracts/packages/jobdeck/job v1.3.2
+	github.com/air-hand-org/api-contracts/packages/jobdeck/job v1.3.3
 	github.com/cockroachdb/errors v1.14.0
 	github.com/stretchr/testify v1.12.1
 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0
@@ -22,7 +22,7 @@ require (
 )
 
 require (
-	buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20260825204119-511051f7f437.2 // indirect
+	buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20261204210525-474a40234d2e.2 // indirect
 	cloud.google.com/go v0.123.0 // indirect
 	cloud.google.com/go/auth v0.24.1-0.20261001053825-dbc26066f70a // indirect
 	cloud.google.com/go/auth/oauth2adapt v0.3.0 // indirect
