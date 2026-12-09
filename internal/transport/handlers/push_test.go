@@ -12,6 +12,7 @@ import (
 	"github.com/air-hand-org/jobdeck-job-worker/internal/transport/verification"
 
 	jobv1 "github.com/air-hand-org/api-contracts/packages/jobdeck/job/go/proto/v1"
+	"github.com/stretchr/testify/require"
 	"go.opentelemetry.io/otel"
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	"go.opentelemetry.io/otel/sdk/trace/tracetest"
@@ -33,19 +34,19 @@ func TestPushStartsConsumerSpan(t *testing.T) {
 	otel.SetTracerProvider(provider)
 	t.Cleanup(func() { otel.SetTracerProvider(old); _ = provider.Shutdown(context.Background()) })
 
-	for _, parent := range []string{"00-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-bbbbbbbbbbbbbbbb-01", "malformed", ""} {
-		t.Run(parent, func(t *testing.T) {
+	for _, tc := range []struct{ name, parent, parentID string }{
+		{"valid", "00-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-bbbbbbbbbbbbbbbb-01", "bbbbbbbbbbbbbbbb"},
+		{"malformed", "malformed", "0000000000000000"},
+		{"missing", "", "0000000000000000"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
 			data, err := proto.Marshal(&jobv1.ExecutionRequested{ExecutionId: "fixture"})
-			if err != nil {
-				t.Fatal(err)
-			}
+			require.NoError(t, err)
 			var body pushRequest
 			body.Message.Data = data
-			body.Message.Attributes = map[string]string{"traceparent": parent, "credential": "fixture-secret"}
+			body.Message.Attributes = map[string]string{"traceparent": tc.parent, "credential": "fixture-secret"}
 			encoded, err := json.Marshal(body)
-			if err != nil {
-				t.Fatal(err)
-			}
+			require.NoError(t, err)
 			claimer := &captureClaimer{}
 			handler := NewPushHandler(app.NewPushUsecase(claimer), verification.NewSharedTokenVerifier("fixture-token"))
 			req := httptest.NewRequest(http.MethodPost, "/?token=fixture-token", bytes.NewReader(encoded))
@@ -53,26 +54,19 @@ func TestPushStartsConsumerSpan(t *testing.T) {
 			res := httptest.NewRecorder()
 			count := len(recorder.Ended())
 			handler.ServeHTTP(res, req)
-			if res.Code != http.StatusCreated {
-				t.Fatalf("status = %d", res.Code)
-			}
+			require.Equal(t, http.StatusCreated, res.Code)
 			spans := recorder.Ended()[count:]
-			if len(spans) != 1 {
-				t.Fatalf("consumer spans = %d, want 1", len(spans))
-			}
+			require.Len(t, spans, 1)
 			span := spans[0]
-			if span.Name() != "execution_requested.receive" || span.SpanKind() != trace.SpanKindConsumer || !claimer.span.Equal(span.SpanContext()) {
-				t.Fatal("claim did not run in the fixed-name consumer span")
-			}
-			if len(span.Attributes()) != 0 || len(span.Events()) != 0 {
-				t.Fatal("unexpected attributes or events")
-			}
-			if len(parent) == 55 {
-				if !span.Parent().IsRemote() || span.Parent().SpanID().String() != "bbbbbbbbbbbbbbbb" || span.SpanContext().TraceID().String() != "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" {
-					t.Fatal("wrong message parent")
-				}
-			} else if span.Parent().IsValid() {
-				t.Fatal("invalid or missing message context must start a root, not use the HTTP header")
+			require.Equal(t, "execution_requested.receive", span.Name())
+			require.Equal(t, trace.SpanKindConsumer, span.SpanKind())
+			require.True(t, claimer.span.Equal(span.SpanContext()))
+			require.Empty(t, span.Attributes())
+			require.Empty(t, span.Events())
+			require.Equal(t, tc.parentID, span.Parent().SpanID().String())
+			if tc.name == "valid" {
+				require.True(t, span.Parent().IsRemote())
+				require.Equal(t, "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", span.SpanContext().TraceID().String())
 			}
 		})
 	}
