@@ -12,6 +12,10 @@ import (
 
 	"cloud.google.com/go/pubsub/v2"
 	jobv1 "github.com/air-hand-org/api-contracts/packages/jobdeck/job/go/proto/v1"
+	"go.opentelemetry.io/otel"
+	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/propagation"
+	"go.opentelemetry.io/otel/trace"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -52,19 +56,26 @@ func (h *PushHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Pub/Sub authenticates at ingress, but the producer context is in the
+	// wrapped message attributes, not in the push request's HTTP headers.
+	ctx := propagation.TraceContext{}.Extract(r.Context(), propagation.MapCarrier(pr.Message.Attributes))
+	ctx, span := otel.Tracer("job-worker/push").Start(ctx, "execution_requested.receive", trace.WithSpanKind(trace.SpanKindConsumer))
+	defer span.End()
+
 	h.logger.InfoContext(
-		r.Context(),
+		ctx,
 		"requested id",
 		"id", requested.GetExecutionId(),
 	)
 
-	if err := h.usecase.ClaimAndEnqueue(r.Context(), requested.GetExecutionId()); err != nil {
+	if err := h.usecase.ClaimAndEnqueue(ctx, requested.GetExecutionId()); err != nil {
+		span.SetStatus(codes.Error, "")
 		http.Error(w, http.StatusText(http.StatusInternalServerError), http.StatusInternalServerError)
 		return
 	}
 
 	h.logger.InfoContext(
-		r.Context(),
+		ctx,
 		"claim and enqueued",
 		"id", requested.GetExecutionId(),
 	)
