@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.2.13](https://github.com/air-hand-org/jobdeck-job-worker/compare/v1.2.12...v1.2.13) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/air-hand-org/api-contracts/packages/jobdeck/auth to v1.6.3 ([#93](https://github.com/air-hand-org/jobdeck-job-worker/issues/93)) ([089c97f](https://github.com/air-hand-org/jobdeck-job-worker/commit/089c97f9c081f5345e9ded9e12ef34e41eea2feb))
+* **deps:** update module github.com/air-hand-org/api-contracts/packages/jobdeck/job to v1.3.3 ([#91](https://github.com/air-hand-org/jobdeck-job-worker/issues/91)) ([471d23d](https://github.com/air-hand-org/jobdeck-job-worker/commit/471d23d449419d3eebc1436e172f84fd470f2526))
+* **deps:** update module go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc to v0.73.0 ([#94](https://github.com/air-hand-org/jobdeck-job-worker/issues/94)) ([4d61a8d](https://github.com/air-hand-org/jobdeck-job-worker/commit/4d61a8d1199a34d51f6a02c8bfb4a69024597a24))
+* trace authenticated execution push receives ([#95](https://github.com/air-hand-org/jobdeck-job-worker/issues/95)) ([0d70065](https://github.com/air-hand-org/jobdeck-job-worker/commit/0d70065ba5ef1c35b856657072c048f49ab459a4))
+
 ## [1.2.12](https://github.com/air-hand-org/jobdeck-job-worker/compare/v1.2.11...v1.2.12) (2026-12-07)
 
 
