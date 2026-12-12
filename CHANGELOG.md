@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.14](https://github.com/air-hand-org/jobdeck-job-worker/compare/v1.2.13...v1.2.14) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update dependency go to v1.27.5 ([#96](https://github.com/air-hand-org/jobdeck-job-worker/issues/96)) ([b140eec](https://github.com/air-hand-org/jobdeck-job-worker/commit/b140eec3343bc1ca4dba136d505e487c1f8767f8))
+* **deps:** update module google.golang.org/grpc to v1.85.1 ([#100](https://github.com/air-hand-org/jobdeck-job-worker/issues/100)) ([5812f16](https://github.com/air-hand-org/jobdeck-job-worker/commit/5812f162d19af599bd3806fc5538f946c6000a0f))
+
 ## [1.2.13](https://github.com/air-hand-org/jobdeck-job-worker/compare/v1.2.12...v1.2.13) (2026-12-09)
 
 
