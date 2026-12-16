@@ -16,8 +16,8 @@ cloud.google.com/go/pubsub/v2 v2.9.0/go.mod h1:OaymNdZYwo89Xow5XC3unXn9VknMq/+Ab
 github.com/BurntSushi/toml v0.3.1/go.mod h1:xHWCNGjB5oqiDr8zfno3MHue2Ht5sIBksp03qcyfWMU=
 github.com/air-hand-org/api-contracts/packages/jobdeck/auth v1.6.4 h1:ZVUpbM6xY8cuA7AdC2Cu3qVUHL/acqPHW5D0kojPSpM=
 github.com/air-hand-org/api-contracts/packages/jobdeck/auth v1.6.4/go.mod h1:0xeKzhUimoGOHqueId4td4hEwd9rrBwbmBazMa9XPAw=
-github.com/air-hand-org/api-contracts/packages/jobdeck/job v1.3.3 h1:JOpJo5kB5o1TqHMP57mEa6MO1U8h7cJla3sbByVrXpk=
-github.com/air-hand-org/api-contracts/packages/jobdeck/job v1.3.3/go.mod h1:NTuoREZDYpsq/rfh81PS6vqbDjs3+jA1W9zTJLxb8oo=
+github.com/air-hand-org/api-contracts/packages/jobdeck/job v1.3.4 h1:qrQov9cIOBBbp5F9cDe7EElo255ugHVdztz6/8lfkM4=
+github.com/air-hand-org/api-contracts/packages/jobdeck/job v1.3.4/go.mod h1:fHtnprpRaucR2J6OpdJBPmiSz4l9bUwsmSLCbqpFqo4=
 github.com/cenkalti/backoff/v7 v7.0.3 h1:oJlXCmDgfNcGYViwioz1cZ1kHebejP4OLfJ/gqMQVWA=
 github.com/cenkalti/backoff/v7 v7.0.3/go.mod h1:qcKBGwsu4hpxHtQ8tWYsQ+ifzx2+sS+Xx/3jfe30lI8=
 github.com/census-instrumentation/opencensus-proto v0.2.1/go.mod h1:f6KPmirojxKA12rnyqOA5BBL4O983OfeGPqjHWSTneU=
