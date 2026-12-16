@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.2.14](https://github.com/air-hand-org/jobdeck-job-worker/compare/v1.2.13...v1.2.14) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update dependency go to v1.27.5 ([#96](https://github.com/air-hand-org/jobdeck-job-worker/issues/96)) ([b140eec](https://github.com/air-hand-org/jobdeck-job-worker/commit/b140eec3343bc1ca4dba136d505e487c1f8767f8))
+* **deps:** update module github.com/air-hand-org/api-contracts/packages/jobdeck/auth to v1.6.4 ([#104](https://github.com/air-hand-org/jobdeck-job-worker/issues/104)) ([91a6250](https://github.com/air-hand-org/jobdeck-job-worker/commit/91a6250060e174f49881a59c4b11cf9e703d24f8))
+* **deps:** update module github.com/air-hand-org/api-contracts/packages/jobdeck/job to v1.3.4 ([#110](https://github.com/air-hand-org/jobdeck-job-worker/issues/110)) ([1007313](https://github.com/air-hand-org/jobdeck-job-worker/commit/1007313f7e4293d9f89af56fde286b48b5262124))
+* **deps:** update module google.golang.org/grpc to v1.85.1 ([#100](https://github.com/air-hand-org/jobdeck-job-worker/issues/100)) ([5812f16](https://github.com/air-hand-org/jobdeck-job-worker/commit/5812f162d19af599bd3806fc5538f946c6000a0f))
+* **deps:** update module google.golang.org/grpc to v1.86.0 ([#107](https://github.com/air-hand-org/jobdeck-job-worker/issues/107)) ([94e44ad](https://github.com/air-hand-org/jobdeck-job-worker/commit/94e44ad950d0c1833ce9c02aea086062333e606f))
+
 ## [1.2.13](https://github.com/air-hand-org/jobdeck-job-worker/compare/v1.2.12...v1.2.13) (2026-12-09)
 
 
