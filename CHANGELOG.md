@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.15](https://github.com/air-hand-org/jobdeck-job-worker/compare/v1.2.14...v1.2.15) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** update module cloud.google.com/go/pubsub/v2 to v2.10.0 ([#116](https://github.com/air-hand-org/jobdeck-job-worker/issues/116)) ([53d489e](https://github.com/air-hand-org/jobdeck-job-worker/commit/53d489ec7872d0a7289ad7eed2a3361f3f7af552))
+* **deps:** update module github.com/air-hand-org/api-contracts/packages/jobdeck/auth to v1.6.5 ([#124](https://github.com/air-hand-org/jobdeck-job-worker/issues/124)) ([34c481f](https://github.com/air-hand-org/jobdeck-job-worker/commit/34c481f7be9b8e45cdc0665f9bd413f7aed5b063))
+* **deps:** update module github.com/air-hand-org/api-contracts/packages/jobdeck/job to v1.3.5 ([#125](https://github.com/air-hand-org/jobdeck-job-worker/issues/125)) ([6cd99d5](https://github.com/air-hand-org/jobdeck-job-worker/commit/6cd99d5ff70d86cf9d57d7ea9aca7d2c141a426a))
+
 ## [1.2.14](https://github.com/air-hand-org/jobdeck-job-worker/compare/v1.2.13...v1.2.14) (2026-12-16)
 
 
